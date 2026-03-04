@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  PnP Provisioning Template — Corporate Hub Site
+  対象: SharePoint Online コミュニケーションサイト（ハブサイト）
+  適用: Invoke-PnPSiteTemplate -Path hub-site-template.xml
+-->
+<pnp:Provisioning
+  xmlns:pnp="http://schemas.dev.office.com/PnP/2022/09/ProvisioningSchema"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+  <pnp:Preferences Generator="PnP.PowerShell" />
+
+  <pnp:Templates ID="TEMPLATES_HUB">
+    <pnp:ProvisioningTemplate ID="HUB_SITE_TEMPLATE" Version="1.0">
+
+      <!-- ══════════════════════════════════════════
+           サイト設定
+      ══════════════════════════════════════════ -->
+      <pnp:SiteSettings
+        Title="Corporate Hub"
+        Description="組織全体をつなぐコーポレートハブサイト"
+        NoCrawl="false"
+        ShareByEmailEnabled="false"
+        DisableFlows="false" />
+
+      <!-- ══════════════════════════════════════════
+           地域設定（日本語・JST）
+      ══════════════════════════════════════════ -->
+      <pnp:RegionalSettings
+        AdjustHijriDays="0"
+        AlternateCalendarType="None"
+        CalendarType="Gregorian"
+        Collation="25"
+        FirstDayOfWeek="Sunday"
+        FirstWeekOfYear="0"
+        LocaleId="1041"
+        ShowWeeks="false"
+        Time24="true"
+        TimeZone="60"
+        WorkDayEndHour="HourEighteen"
+        WorkDayStartHour="HourNine"
+        WorkDays="Monday, Tuesday, Wednesday, Thursday, Friday" />
+
+      <!-- ══════════════════════════════════════════
+           グローバルナビゲーション（トップ）
+      ══════════════════════════════════════════ -->
+      <pnp:Navigation>
+        <pnp:GlobalNavigation NavigationType="Structural">
+          <pnp:StructuralNavigation RemoveExistingNodes="true">
+            <pnp:NavigationNode Title="ホーム"       Url="{site}/SitePages/Home.aspx"     IsExternal="false" />
+            <pnp:NavigationNode Title="ニュース"     Url="{site}/SitePages/News.aspx"     IsExternal="false" />
+            <pnp:NavigationNode Title="ドキュメント" Url="{site}/Shared%20Documents"      IsExternal="false" />
+            <pnp:NavigationNode Title="プロジェクト" Url="{site}/SitePages/Projects.aspx" IsExternal="false" />
+            <pnp:NavigationNode Title="お問い合わせ" Url="{site}/SitePages/Contact.aspx"  IsExternal="false" />
+          </pnp:StructuralNavigation>
+        </pnp:GlobalNavigation>
+      </pnp:Navigation>
+
+      <!-- ══════════════════════════════════════════
+           ライブラリ
+      ══════════════════════════════════════════ -->
+      <pnp:Lists>
+        <!-- お知らせリスト -->
+        <pnp:ListInstance
+          Title="Announcements"
+          TemplateType="104"
+          Url="Lists/Announcements"
+          EnableVersioning="true"
+          Description="組織のお知らせ">
+          <pnp:Views>
+            <View Name="{FA564E0F-0C70-4AB9-B863-0177E6DDD247}"
+                  DefaultView="TRUE"
+                  MobileView="TRUE"
+                  MobileDefaultView="TRUE"
+                  Type="HTML"
+                  DisplayName="すべてのアイテム"
+                  Url="/Lists/Announcements/AllItems.aspx">
+              <ViewFields>
+                <FieldRef Name="Attachments" />
+                <FieldRef Name="LinkTitle" />
+                <FieldRef Name="Body" />
+                <FieldRef Name="Modified" />
+                <FieldRef Name="Editor" />
+              </ViewFields>
+              <RowLimit Paged="TRUE">30</RowLimit>
+            </View>
+          </pnp:Views>
+        </pnp:ListInstance>
+
+        <!-- リンク集 -->
+        <pnp:ListInstance
+          Title="QuickLinks"
+          TemplateType="100"
+          Url="Lists/QuickLinks"
+          EnableVersioning="false"
+          Description="よく使うリンク集">
+          <pnp:Fields>
+            <Field Type="URL" DisplayName="リンク URL" Name="LinkUrl"
+                   ID="{8A869A77-3101-4B56-9E47-56D3BE22F8E1}"
+                   Required="TRUE" Format="Hyperlink" />
+            <Field Type="Text" DisplayName="アイコン名" Name="IconName"
+                   ID="{2C8B7F47-A9D1-4C5E-B832-EF9012345678}" />
+          </pnp:Fields>
+          <pnp:Views>
+            <View DefaultView="TRUE" Type="HTML" DisplayName="すべてのリンク">
+              <ViewFields>
+                <FieldRef Name="LinkTitle" />
+                <FieldRef Name="LinkUrl" />
+                <FieldRef Name="IconName" />
+              </ViewFields>
+              <RowLimit>50</RowLimit>
+            </View>
+          </pnp:Views>
+          <pnp:DataRows KeyColumn="Title" UpdateBehavior="Overwrite">
+            <!-- サンプルクイックリンク -->
+            <pnp:DataRow>
+              <pnp:DataValue FieldName="Title">メールを開く</pnp:DataValue>
+              <pnp:DataValue FieldName="LinkUrl">https://outlook.office.com, メール</pnp:DataValue>
+              <pnp:DataValue FieldName="IconName">Mail</pnp:DataValue>
+            </pnp:DataRow>
+            <pnp:DataRow>
+              <pnp:DataValue FieldName="Title">Teams</pnp:DataValue>
+              <pnp:DataValue FieldName="LinkUrl">https://teams.microsoft.com, Teams</pnp:DataValue>
+              <pnp:DataValue FieldName="IconName">TeamsLogo</pnp:DataValue>
+            </pnp:DataRow>
+            <pnp:DataRow>
+              <pnp:DataValue FieldName="Title">OneDrive</pnp:DataValue>
+              <pnp:DataValue FieldName="LinkUrl">https://onedrive.live.com, OneDrive</pnp:DataValue>
+              <pnp:DataValue FieldName="IconName">OneDriveLogo</pnp:DataValue>
+            </pnp:DataRow>
+            <pnp:DataRow>
+              <pnp:DataValue FieldName="Title">Planner</pnp:DataValue>
+              <pnp:DataValue FieldName="LinkUrl">https://tasks.office.com, Planner</pnp:DataValue>
+              <pnp:DataValue FieldName="IconName">PlannerLogo</pnp:DataValue>
+            </pnp:DataRow>
+            <pnp:DataRow>
+              <pnp:DataValue FieldName="Title">Viva Engage</pnp:DataValue>
+              <pnp:DataValue FieldName="LinkUrl">https://engage.cloud.microsoft, Viva Engage</pnp:DataValue>
+              <pnp:DataValue FieldName="IconName">YammerLogo</pnp:DataValue>
+            </pnp:DataRow>
+          </pnp:DataRows>
+        </pnp:ListInstance>
+      </pnp:Lists>
+
+      <!-- ══════════════════════════════════════════
+           モダンページ
+      ══════════════════════════════════════════ -->
+      <pnp:ClientSidePages>
+
+        <!-- ─────────────────
+             ホームページ
+        ───────────────── -->
+        <pnp:ClientSidePage
+          PageName="Home.aspx"
+          Title="ホーム"
+          PromoteAsNewsArticle="false"
+          PromoteAsTemplate="false"
+          Overwrite="true"
+          Layout="Home"
+          EnableComments="false"
+          ThumbnailUrl="">
+
+          <pnp:PageHeader
+            Type="Custom"
+            LayoutType="FullWidthImage"
+            TextAlignment="Center"
+            ShowTopicHeader="false"
+            ShowPublishDate="false"
+            TopicHeader=""
+            AlternativeText="ハブサイト ヒーローイメージ" />
+
+          <pnp:Sections>
+
+            <!-- Section 1: Hero (全幅) -->
+            <pnp:Section Order="1" Type="SingleColumnVerticalSection" BackgroundEmphasis="Strong">
+              <pnp:Controls>
+                <pnp:CanvasControl
+                  WebPartType="Hero"
+                  ControlId="9d8d55d5-36e3-4a41-8394-83cb76c4f40c"
+                  Order="1" Column="1">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="heroLayoutTheme" Value="imageAndText" />
+                    <pnp:CanvasControlProperty Key="slides" Value='[
+                      {
+                        "type": "UrlLink",
+                        "id": "1",
+                        "title": "ようこそ、Corporate Hubへ",
+                        "description": "組織全体の情報・ニュース・リソースが一か所に集まるポータルサイトです。",
+                        "url": "",
+                        "imageUrl": "",
+                        "imageSourceType": 2,
+                        "showDescription": true,
+                        "showTitle": true,
+                        "callToAction": { "label": "詳しく見る" }
+                      }
+                    ]' />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+              </pnp:Controls>
+            </pnp:Section>
+
+            <!-- Section 2: ニュース + クイックリンク (2カラム) -->
+            <pnp:Section Order="2" Type="TwoColumn" BackgroundEmphasis="None">
+              <!-- 左: ニュース -->
+              <pnp:Controls>
+                <pnp:CanvasControl
+                  WebPartType="News"
+                  ControlId="8c88f208-6c77-4bdb-86a0-0c47b4316588"
+                  Order="1" Column="1">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="layoutId" Value="Card" />
+                    <pnp:CanvasControlProperty Key="cardsPerRow" Value="2" />
+                    <pnp:CanvasControlProperty Key="dataProviderId" Value="SharePoint" />
+                    <pnp:CanvasControlProperty Key="titleText" Value="最新ニュース" />
+                    <pnp:CanvasControlProperty Key="showPublishDate" Value="true" />
+                    <pnp:CanvasControlProperty Key="newsDataSourceProp" Value="2" />
+                    <pnp:CanvasControlProperty Key="itemLimit" Value="4" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+
+                <!-- 右: クイックリンク -->
+                <pnp:CanvasControl
+                  WebPartType="QuickLinks"
+                  ControlId="c70391ea-0b10-4ee9-b2b4-006d3fcad0cd"
+                  Order="1" Column="2">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="クイックリンク" />
+                    <pnp:CanvasControlProperty Key="layoutId" Value="Button" />
+                    <pnp:CanvasControlProperty Key="buttonLayoutOptions" Value='{"showDescription":false,"buttonTreatment":1,"iconPositionType":1,"textAlignmentVertical":2,"textAlignment":2,"linesOfText":2}' />
+                    <pnp:CanvasControlProperty Key="shouldShowThumbnail" Value="true" />
+                    <pnp:CanvasControlProperty Key="items" Value='[
+                      {"sourceItem":{"url":"https://outlook.office.com","title":"メール"},"thumbnailType":2,"id":1,"fabricReactIcon":{"iconName":"Mail"}},
+                      {"sourceItem":{"url":"https://teams.microsoft.com","title":"Teams"},"thumbnailType":2,"id":2,"fabricReactIcon":{"iconName":"TeamsLogo"}},
+                      {"sourceItem":{"url":"https://onedrive.live.com","title":"OneDrive"},"thumbnailType":2,"id":3,"fabricReactIcon":{"iconName":"OneDriveLogo"}},
+                      {"sourceItem":{"url":"https://tasks.office.com","title":"Planner"},"thumbnailType":2,"id":4,"fabricReactIcon":{"iconName":"PlannerLogo"}},
+                      {"sourceItem":{"url":"https://engage.cloud.microsoft","title":"Viva Engage"},"thumbnailType":2,"id":5,"fabricReactIcon":{"iconName":"YammerLogo"}},
+                      {"sourceItem":{"url":"https://forms.office.com","title":"Forms"},"thumbnailType":2,"id":6,"fabricReactIcon":{"iconName":"OfficeFormsLogo"}}
+                    ]' />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+              </pnp:Controls>
+            </pnp:Section>
+
+            <!-- Section 3: 組織全体のニュース (ハブ集約) -->
+            <pnp:Section Order="3" Type="SingleColumn" BackgroundEmphasis="Soft">
+              <pnp:Controls>
+                <pnp:CanvasControl
+                  WebPartType="News"
+                  ControlId="8c88f208-6c77-4bdb-86a0-0c47b4316589"
+                  Order="1" Column="1">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="layoutId" Value="Carousel" />
+                    <pnp:CanvasControlProperty Key="titleText" Value="組織全体のニュース" />
+                    <pnp:CanvasControlProperty Key="dataProviderId" Value="SharePoint" />
+                    <pnp:CanvasControlProperty Key="newsDataSourceProp" Value="4" />
+                    <pnp:CanvasControlProperty Key="itemLimit" Value="5" />
+                    <pnp:CanvasControlProperty Key="showPublishDate" Value="true" />
+                    <pnp:CanvasControlProperty Key="showAuthor" Value="true" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+              </pnp:Controls>
+            </pnp:Section>
+
+            <!-- Section 4: ハイライト + 人物検索 (3カラム) -->
+            <pnp:Section Order="4" Type="ThreeColumn" BackgroundEmphasis="None">
+              <pnp:Controls>
+                <!-- イベント -->
+                <pnp:CanvasControl
+                  WebPartType="Events"
+                  ControlId="20745d7d-8581-4a6c-bf26-68279bc123be"
+                  Order="1" Column="1">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="イベント" />
+                    <pnp:CanvasControlProperty Key="selectedLayout" Value="2" />
+                    <pnp:CanvasControlProperty Key="daysInAdvance" Value="60" />
+                    <pnp:CanvasControlProperty Key="maxEvents" Value="3" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+
+                <!-- 人物検索 -->
+                <pnp:CanvasControl
+                  WebPartType="PeopleSearch"
+                  ControlId="7f718435-ee4d-431c-bdbf-9c4ff326f46e"
+                  Order="1" Column="2">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="メンバーを探す" />
+                    <pnp:CanvasControlProperty Key="personaSize" Value="48" />
+                    <pnp:CanvasControlProperty Key="showBox" Value="true" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+
+                <!-- Yammer フィード -->
+                <pnp:CanvasControl
+                  WebPartType="YammerFullFeed"
+                  ControlId="31e9537e-f9dc-40a4-8834-0e3cf7d3a0f8"
+                  Order="1" Column="3">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="社内コミュニティ" />
+                    <pnp:CanvasControlProperty Key="feedType" Value="0" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+              </pnp:Controls>
+            </pnp:Section>
+
+            <!-- Section 5: サイト集（ハブ所属サイト一覧） -->
+            <pnp:Section Order="5" Type="SingleColumn" BackgroundEmphasis="Strong">
+              <pnp:Controls>
+                <pnp:CanvasControl
+                  WebPartType="Sites"
+                  ControlId="7cba020c-5ccb-42e8-b6fc-75b3149a9674"
+                  Order="1" Column="1">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="関連サイト" />
+                    <pnp:CanvasControlProperty Key="layout" Value="2" />
+                    <pnp:CanvasControlProperty Key="maxSitesCount" Value="8" />
+                    <pnp:CanvasControlProperty Key="hubSiteId" Value="" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+              </pnp:Controls>
+            </pnp:Section>
+
+          </pnp:Sections>
+        </pnp:ClientSidePage>
+
+        <!-- ─────────────────
+             ニュースページ
+        ───────────────── -->
+        <pnp:ClientSidePage
+          PageName="News.aspx"
+          Title="ニュース"
+          Overwrite="true"
+          Layout="Article"
+          EnableComments="false">
+
+          <pnp:PageHeader Type="Default" LayoutType="ColorBlock" TextAlignment="Left" />
+
+          <pnp:Sections>
+            <pnp:Section Order="1" Type="SingleColumn" BackgroundEmphasis="None">
+              <pnp:Controls>
+                <pnp:CanvasControl
+                  WebPartType="News"
+                  ControlId="8c88f208-6c77-4bdb-86a0-0c47b4316590"
+                  Order="1" Column="1">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="layoutId" Value="Card" />
+                    <pnp:CanvasControlProperty Key="titleText" Value="すべてのニュース" />
+                    <pnp:CanvasControlProperty Key="dataProviderId" Value="SharePoint" />
+                    <pnp:CanvasControlProperty Key="newsDataSourceProp" Value="4" />
+                    <pnp:CanvasControlProperty Key="itemLimit" Value="20" />
+                    <pnp:CanvasControlProperty Key="cardsPerRow" Value="3" />
+                    <pnp:CanvasControlProperty Key="showPublishDate" Value="true" />
+                    <pnp:CanvasControlProperty Key="showAuthor" Value="true" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+              </pnp:Controls>
+            </pnp:Section>
+          </pnp:Sections>
+        </pnp:ClientSidePage>
+
+        <!-- ─────────────────
+             プロジェクトページ
+        ───────────────── -->
+        <pnp:ClientSidePage
+          PageName="Projects.aspx"
+          Title="プロジェクト"
+          Overwrite="true"
+          Layout="Article"
+          EnableComments="false">
+
+          <pnp:PageHeader Type="Default" LayoutType="ColorBlock" TextAlignment="Left" />
+
+          <pnp:Sections>
+            <pnp:Section Order="1" Type="TwoColumnLeft" BackgroundEmphasis="None">
+              <pnp:Controls>
+                <pnp:CanvasControl
+                  WebPartType="Sites"
+                  ControlId="7cba020c-5ccb-42e8-b6fc-75b3149a9675"
+                  Order="1" Column="1">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="プロジェクトサイト" />
+                    <pnp:CanvasControlProperty Key="layout" Value="2" />
+                    <pnp:CanvasControlProperty Key="maxSitesCount" Value="12" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+                <pnp:CanvasControl
+                  WebPartType="Events"
+                  ControlId="20745d7d-8581-4a6c-bf26-68279bc123bf"
+                  Order="1" Column="2">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="マイルストーン" />
+                    <pnp:CanvasControlProperty Key="selectedLayout" Value="1" />
+                    <pnp:CanvasControlProperty Key="daysInAdvance" Value="90" />
+                    <pnp:CanvasControlProperty Key="maxEvents" Value="5" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+              </pnp:Controls>
+            </pnp:Section>
+          </pnp:Sections>
+        </pnp:ClientSidePage>
+
+        <!-- ─────────────────
+             お問い合わせページ
+        ───────────────── -->
+        <pnp:ClientSidePage
+          PageName="Contact.aspx"
+          Title="お問い合わせ"
+          Overwrite="true"
+          Layout="Article"
+          EnableComments="false">
+
+          <pnp:PageHeader Type="Default" LayoutType="ColorBlock" TextAlignment="Left" />
+
+          <pnp:Sections>
+            <pnp:Section Order="1" Type="TwoColumnRight" BackgroundEmphasis="None">
+              <pnp:Controls>
+                <!-- フォーム埋め込み -->
+                <pnp:CanvasControl
+                  WebPartType="MicrosoftForms"
+                  ControlId="b19d5a2e-e68d-4d0e-aa3d-fb00f0b20c7e"
+                  Order="1" Column="1">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="お問い合わせフォーム" />
+                    <pnp:CanvasControlProperty Key="formId" Value="" />
+                    <pnp:CanvasControlProperty Key="height" Value="500" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+                <!-- 担当者 -->
+                <pnp:CanvasControl
+                  WebPartType="ContactDetails"
+                  ControlId="f906ac2d-5b87-4b18-a57e-93e6a9b35cc9"
+                  Order="1" Column="2">
+                  <pnp:CanvasControlProperties>
+                    <pnp:CanvasControlProperty Key="title" Value="担当者" />
+                    <pnp:CanvasControlProperty Key="displayName" Value="IT サポートデスク" />
+                    <pnp:CanvasControlProperty Key="email" Value="support@contoso.com" />
+                    <pnp:CanvasControlProperty Key="phone" Value="03-XXXX-XXXX" />
+                    <pnp:CanvasControlProperty Key="department" Value="情報システム部" />
+                  </pnp:CanvasControlProperties>
+                </pnp:CanvasControl>
+              </pnp:Controls>
+            </pnp:Section>
+          </pnp:Sections>
+        </pnp:ClientSidePage>
+
+      </pnp:ClientSidePages>
+
+    </pnp:ProvisioningTemplate>
+  </pnp:Templates>
+</pnp:Provisioning>

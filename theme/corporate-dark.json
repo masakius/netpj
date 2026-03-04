@@ -1,0 +1,41 @@
+{
+  "name": "Corporate Dark",
+  "isInverted": true,
+  "palette": {
+    "themePrimary":         "#0078d4",
+    "themeLighterAlt":      "#eff6fc",
+    "themeLighter":         "#deecf9",
+    "themeLight":           "#c7e0f4",
+    "themeTertiary":        "#71afe5",
+    "themeSecondary":       "#2b88d8",
+    "themeDarkAlt":         "#106ebe",
+    "themeDark":            "#005a9e",
+    "themeDarker":          "#004578",
+
+    "neutralLighterAlt":    "#1b1b1b",
+    "neutralLighter":       "#252525",
+    "neutralLight":         "#2e2e2e",
+    "neutralQuaternaryAlt": "#3b3b3b",
+    "neutralQuaternary":    "#454545",
+    "neutralTertiaryAlt":   "#6b6b6b",
+    "neutralTertiary":      "#c8c8c8",
+    "neutralSecondary":     "#d0d0d0",
+    "neutralPrimaryAlt":    "#dadada",
+    "neutralPrimary":       "#ffffff",
+    "neutralDark":          "#f4f4f4",
+
+    "black":                "#f8f8f8",
+    "white":                "#141414",
+
+    "primaryBackground":    "#141414",
+    "primaryText":          "#ffffff",
+
+    "bodyBackground":       "#141414",
+    "bodyText":             "#ffffff",
+
+    "disabledBackground":   "#252525",
+    "disabledText":         "#6b6b6b",
+
+    "accent":               "#00b7c3"
+  }
+}

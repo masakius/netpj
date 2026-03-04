@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/sp/site-design-script-actions.schema.json",
+  "actions": [
+
+    {
+      "verb": "setRegionalSettings",
+      "timeZone": 60,
+      "locale": 1041,
+      "sortOrder": 25,
+      "hourFormat": "24"
+    },
+
+    {
+      "verb": "setSiteLogo",
+      "url": "/SiteAssets/hub-logo.svg"
+    },
+
+    {
+      "verb": "createSPList",
+      "listName": "Announcements",
+      "templateType": 104,
+      "subactions": [
+        {
+          "verb": "setTitle",
+          "title": "お知らせ"
+        },
+        {
+          "verb": "setDescription",
+          "description": "組織のお知らせ・重要情報"
+        }
+      ]
+    },
+
+    {
+      "verb": "createSPList",
+      "listName": "QuickLinks",
+      "templateType": 100,
+      "subactions": [
+        {
+          "verb": "setTitle",
+          "title": "クイックリンク"
+        },
+        {
+          "verb": "setDescription",
+          "description": "よく使うアプリへのショートカット"
+        },
+        {
+          "verb": "addSPField",
+          "fieldType": "URL",
+          "displayName": "リンク URL",
+          "internalName": "LinkUrl",
+          "isRequired": true,
+          "addToDefaultView": true
+        },
+        {
+          "verb": "addSPField",
+          "fieldType": "Text",
+          "displayName": "アイコン名",
+          "internalName": "IconName",
+          "isRequired": false,
+          "addToDefaultView": true
+        }
+      ]
+    },
+
+    {
+      "verb": "addNavLink",
+      "url": "{siteUrl}/SitePages/Home.aspx",
+      "displayName": "ホーム",
+      "isWebRelative": false
+    },
+    {
+      "verb": "addNavLink",
+      "url": "{siteUrl}/SitePages/News.aspx",
+      "displayName": "ニュース",
+      "isWebRelative": false
+    },
+    {
+      "verb": "addNavLink",
+      "url": "{siteUrl}/Shared%20Documents",
+      "displayName": "ドキュメント",
+      "isWebRelative": false
+    },
+    {
+      "verb": "addNavLink",
+      "url": "{siteUrl}/SitePages/Projects.aspx",
+      "displayName": "プロジェクト",
+      "isWebRelative": false
+    },
+    {
+      "verb": "addNavLink",
+      "url": "{siteUrl}/SitePages/Contact.aspx",
+      "displayName": "お問い合わせ",
+      "isWebRelative": false
+    },
+
+    {
+      "verb": "applyTheme",
+      "themeName": "Corporate Dark"
+    },
+
+    {
+      "verb": "activateSPFeature",
+      "featureId": "b6917cb1-93a0-4b97-a84d-7cf49975d4ec",
+      "featureDefinitionScope": "farm"
+    },
+
+    {
+      "verb": "activateSPFeature",
+      "featureId": "f2637e2b-a01a-4b4a-a9df-b62d0d0cfd26",
+      "featureDefinitionScope": "farm"
+    },
+
+    {
+      "verb": "triggerFlow",
+      "url": "",
+      "name": "Hub Site Setup Complete",
+      "parameters": {
+        "event": "site-design-applied",
+        "product": "SharePoint Hub"
+      }
+    }
+  ],
+  "bindata": {},
+  "version": 1
+}

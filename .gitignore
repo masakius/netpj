@@ -1,0 +1,23 @@
+# 認証情報・シークレット
+*.env
+*.env.*
+*.pfx
+*.cer
+credentials.json
+appsettings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# エディタ
+.vscode/settings.json
+.idea/
+
+# PowerShell ログ
+*.log
+*.transcript
+
+# 一時ファイル
+tmp/
+temp/

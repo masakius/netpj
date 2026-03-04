@@ -1,0 +1,41 @@
+{
+  "name": "Corporate Light",
+  "isInverted": false,
+  "palette": {
+    "themePrimary":         "#0f4c81",
+    "themeLighterAlt":      "#f0f6fb",
+    "themeLighter":         "#c6ddf1",
+    "themeLight":           "#99bee4",
+    "themeTertiary":        "#4f89be",
+    "themeSecondary":       "#1e619e",
+    "themeDarkAlt":         "#0d4473",
+    "themeDark":            "#0b3960",
+    "themeDarker":          "#082a47",
+
+    "neutralLighterAlt":    "#f8f9fa",
+    "neutralLighter":       "#f1f3f5",
+    "neutralLight":         "#e9ecef",
+    "neutralQuaternaryAlt": "#dee2e6",
+    "neutralQuaternary":    "#ced4da",
+    "neutralTertiaryAlt":   "#adb5bd",
+    "neutralTertiary":      "#6c757d",
+    "neutralSecondary":     "#495057",
+    "neutralPrimaryAlt":    "#343a40",
+    "neutralPrimary":       "#212529",
+    "neutralDark":          "#16191d",
+
+    "black":                "#0a0c0e",
+    "white":                "#ffffff",
+
+    "primaryBackground":    "#ffffff",
+    "primaryText":          "#212529",
+
+    "bodyBackground":       "#f8f9fa",
+    "bodyText":             "#212529",
+
+    "disabledBackground":   "#e9ecef",
+    "disabledText":         "#adb5bd",
+
+    "accent":               "#00b7c3"
+  }
+}
