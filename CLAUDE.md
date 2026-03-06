@@ -8,6 +8,10 @@
 
 **Current state:** Newly initialized repository — no source files exist yet.
 
+Branches:
+- `master` — primary branch (1 commit: initial CLAUDE.md)
+- `claude/claude-md-mmekvn5ew5548p6z-dtTH1` — active AI dev branch
+
 This file will be updated as the project takes shape. Until then, it documents intended conventions and workflows to follow from the start.
 
 ---
@@ -17,8 +21,8 @@ This file will be updated as the project takes shape. Until then, it documents i
 | Field        | Value                                      |
 |--------------|--------------------------------------------|
 | Repo name    | `netpj`                                    |
-| Remote       | `http://local_proxy@127.0.0.1:51760/git/masakius/netpj` |
-| Primary branch | `main` (to be created)                  |
+| Remote       | `http://local_proxy@127.0.0.1:23707/git/masakius/netpj` |
+| Primary branch | `master`                                |
 | Dev branch pattern | `claude/<description>-<session-id>` |
 
 ---
@@ -30,7 +34,7 @@ This file will be updated as the project takes shape. Until then, it documents i
 - AI-generated branches: `claude/<short-description>-<session-id>`
 - Feature branches: `feature/<short-description>`
 - Bug fix branches: `fix/<short-description>`
-- Never push directly to `main` without a PR review.
+- Never push directly to `master` without a PR review.
 
 ### Commit Messages
 
@@ -103,7 +107,7 @@ If push fails due to network errors, retry with exponential backoff:
 
 ### What NOT to do
 
-- Do not force-push to `main` or shared branches.
+- Do not force-push to `master` or shared branches.
 - Do not skip pre-commit hooks (`--no-verify`).
 - Do not commit secrets, credentials, or `.env` files.
 - Do not add features, refactors, or "improvements" beyond what was explicitly requested.
@@ -157,4 +161,4 @@ This file should be updated whenever:
 - New coding conventions are adopted.
 - The directory structure significantly changes.
 
-Last updated: 2026-03-04
+Last updated: 2026-03-06
